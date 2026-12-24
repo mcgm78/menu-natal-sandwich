@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uma surpresa de Natal para ti ✨</title>
+<meta name="description" content="Toca na estrela e abre o teu postal de Natal.">
+<style>
+body{margin:0;background:#041323;color:ivory;text-align:center;font:18px Georgia,serif}
+canvas{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 47%,#16605e,#082941 44%,#030c20 90%);width:100%;height:100%;pointer-events:none}
+main{position:relative;padding:12svh 12px 40px}
+h1{font:italic clamp(42px,10vw,82px)/1 Georgia;margin:0;color:#ffe5a2;text-shadow:0 0 26px #ffc45388}
+button,a{font:bold 15px Arial;cursor:pointer;border:0;border-radius:40px;background:#ffe1a1;color:#102539;padding:15px 23px;text-decoration:none;display:inline-block}
+#star{display:block;margin:auto;width:100%;height:44svh;background:none}
+section{background:#031529de;border:1px solid #ffdf9b55;max-width:450px;margin:auto;padding:24px 12px;border-radius:24px;animation:rise 1s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+strong{display:block;font:italic clamp(32px,7vw,46px) Georgia;color:#ffdc8b;margin:8px}
+summary{cursor:pointer;color:#ffdfaa;padding:17px}
+details,p{line-height:1.5}details{font:15px/1.5 Arial;margin-top:14px;border-top:1px solid #ffffff30}
+input{display:block;margin:5px auto 14px;padding:12px;border-radius:10px;border:0;font-size:16px;width:80%}
+</style>
+<canvas aria-hidden="true"></canvas>
+<main><h1>Feliz Natal!</h1>
+<button id="star" aria-label="Abrir o postal"></button>
+<button id="openCard">✦ &nbsp; Toca na estrela</button>
+<section hidden id="card">
+Não és uma simples amizade.
+<strong>És minha família.</strong>
+<p>Há abraços que nos fazem sentir em casa.<br>O teu é um deles.</p>
+<a id="share" target="_blank" rel="noopener">Partilhar o postal no WhatsApp</a>
+<details><summary>Queres deixar o teu contacto? (opcional)</summary>
+<form>Para manteres o contacto com quem te enviou o postal, preenche um ou ambos os campos. Escolhe a conversa dessa pessoa no WhatsApp e revê a mensagem antes de enviar. O site não guarda os teus dados. Ao continuar, os campos preenchidos passam para o WhatsApp.
+<p><label>Email<input type="email" id="mail" maxlength="120"></label>
+<label>Telefone<input type="tel" id="phone" pattern="[+0-9 ()-]{6,24}" maxlength="24"></label></p>
+<button>Continuar no WhatsApp</button></form></details></section></main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),rand=Math.random,wa=s=>'https://wa.me/?text='+encodeURIComponent(s)
+$('#share').href=wa('Tenho uma surpresa de Natal para ti 🎄 Toca na estrela! '+location.origin+location.pathname)
+if(location.protocol==='file:') $('#share').style.display='none'
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ let m=$('#mail').value,p=$('#phone').value.trim()
+ if(!m&&!p)return alert('Preenche o email ou o telefone para continuar.')
+ location.href=wa('Feliz Natal! Para mantermos o contacto, deixo aqui os meus dados.'+(m?'\nEmail: '+m:'')+(p?'\nTelefone: '+p:''))
+}
+let w,h,y,size,burst=-10000
+function resize(){
+ w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2)
+ c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)
+ y=$('#star').getBoundingClientRect().top+window.scrollY+h*.065;size=Math.min(h*.34,w*.56)
+}
+resize();onresize=resize
+$('#star').onclick=$('#openCard').onclick=()=>{
+ $('#card').hidden=false;$('#openCard').hidden=true;burst=performance.now()
+ $('#card').scrollIntoView({behavior:'smooth',block:'nearest'})
+}
+const flakes=Array.from({length:175},()=>[rand(),rand(),rand()*2+.4])
+const pine=Array.from({length:4800},()=>{
+ let a=rand(),b=rand()*2-1
+ return [b*(a*.39+.022)*(1-.22*((a*6)%1)),a,rand()]
+})
+function dot(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+function draw(time){
+ let t=still?4:time/1000
+ g.clearRect(0,0,w,h)
+ for(let [a,b,r] of flakes)dot(a*w+7*Math.sin(t+b*40),(b*h+t*r*12)%h,r*.7,'#ffffffaa')
+ for(let i=0;i<2;i++){
+ g.save();g.translate(((t/(13+i*8)+.35+i*.52)%1)*(w+230)-120,h*.06+10*Math.sin(t+i*4))
+ g.scale(i?.67:1,i?.67:1)
+ g.font='36px "Segoe UI Emoji",sans-serif';g.fillText('🎅',-39,0);g.fillText('🛷',-45,16)
+ g.scale(-1,1);g.fillText('🦌',-56,6);g.fillText('🦌',-98,3)
+ for(let j=0;j<32;j++)dot(45+j*3,10*Math.sin(j+t),1.5,'#ffe394')
+ g.restore()}
+ g.save();g.translate(w/2,y-window.scrollY);g.scale(size/300,size/300)
+ for(let [x,a,b] of pine)dot(x*300,a*300,1+b*3,b<.4?'#023d37':b<.8?'#08715a':'#50ad83')
+ g.shadowColor='#ffb42d';g.shadowBlur=10
+ for(let i=0;i<310;i++){
+ let a=i/310,k=a*38+t*.18,x=Math.sin(k)*a*115
+ dot(x,a*284+Math.cos(k)*a*15,2+Math.sin(i+t*3),'#fff3ab')
+ }
+ for(let i=0;i<36;i++){
+ let a=.15+i/43,x=Math.sin(i*17)*a*98
+ dot(x,a*293,5,i%2?'#f52d45':'#ffbf44');dot(x-1.5,a*293-2,1.5,'white')
+ }
+ g.shadowBlur=26;g.fillStyle='#ffed9a';g.beginPath()
+ for(let i=0;i<10;i++){let r=i%2?14:33+3*Math.sin(t*3);g.lineTo(r*Math.sin(i*Math.PI/5),-r*Math.cos(i*Math.PI/5))}
+ g.closePath();g.fill();g.fill()
+ let age=(time-burst)/1000
+ if(!still&&age<1.5)for(let i=0;i<75;i++)dot(Math.sin(i*4)*age*180,age*160*Math.cos(i*4)+age*age*90,3-age*2,'#fff6af')
+ g.restore();requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw)
+</script></html>
