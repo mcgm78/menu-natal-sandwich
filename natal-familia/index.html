@@ -13,6 +13,14 @@ section{background:#031529de;border:1px solid #ffdf9b55;max-width:450px;margin:a
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 strong{display:block;font:italic clamp(32px,7vw,46px) Georgia;color:#ffdc8b;margin:8px}
 p{line-height:1.5}
+#signature{margin:18px auto 0;line-height:1.45;font-size:clamp(16px,4vw,19px)}
+#signature em{display:block;color:#ffe1a1;font-size:1.5em}
+#signature span{display:block;margin-top:8px}
+body.open #star{height:28svh}
+body.open main{padding-top:10svh}
+body.open section{padding:16px 10px}
+body.open p{margin:10px 0}
+body.open #signature{border-top:1px solid #ffdf9b55;padding-top:12px;margin-top:12px}
 </style>
 <canvas aria-hidden="true"></canvas>
 <main><h1>Feliz Natal!</h1>
@@ -22,21 +30,23 @@ p{line-height:1.5}
 Não és uma simples amizade.
 <strong>És minha família.</strong>
 <p>Há abraços que nos fazem sentir em casa.<br>O teu é um deles.</p>
-<p>Recebe um abraço cheio de saudade e carinho.</p>
-<p>Do teu eterno amigo,<br><em style="color:#ffe1a1;font-size:1.5em">Miguel Miranda</em></p>
-</section></main>
+</section>
+<footer id="signature">Recebe um abraço cheio de saudade e carinho.<span>Do teu eterno amigo,</span><em>Miguel Miranda</em></footer></main>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),rand=Math.random
 let w,h,y,size,burst=-10000
 function resize(){
  w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2)
  c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)
- y=$('#star').getBoundingClientRect().top+window.scrollY+h*.065;size=Math.min(h*.34,w*.56)
+ y=$('#star').getBoundingClientRect().top+window.scrollY+h*.065;size=Math.min(h*(document.body.classList.contains("open")?.20:.34),w*.56)
 }
 resize();onresize=resize
 $('#star').onclick=$('#openCard').onclick=()=>{
  $('#card').hidden=false;$('#openCard').hidden=true;burst=performance.now()
- $('#card').scrollIntoView({behavior:'smooth',block:'nearest'})
+ document.body.classList.add('open')
+ $('#card').append($('#signature'))
+ resize()
+ $('#card').scrollIntoView({behavior:'smooth',block:'center'})
 }
 const flakes=Array.from({length:175},()=>[rand(),rand(),rand()*2+.4])
 const pine=Array.from({length:4800},()=>{
