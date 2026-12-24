@@ -7,7 +7,7 @@ body{margin:0;background:#041323;color:ivory;text-align:center;font:18px Georgia
 canvas{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 47%,#16605e,#082941 44%,#030c20 90%);width:100%;height:100%;pointer-events:none}
 main{position:relative;padding:12svh 12px 40px}
 h1{font:italic clamp(42px,10vw,82px)/1 Georgia;margin:0;color:#ffe5a2;text-shadow:0 0 26px #ffc45388}
-button,a{font:bold 15px Arial;cursor:pointer;border:0;border-radius:40px;background:#ffe1a1;color:#102539;padding:15px 23px;text-decoration:none;display:inline-block}
+button{font:bold 15px Arial;cursor:pointer;border:0;border-radius:40px;background:#ffe1a1;color:#102539;padding:15px 23px;text-decoration:none;display:inline-block}
 #star{display:block;margin:auto;width:100%;height:44svh;background:none}
 section{background:#031529de;border:1px solid #ffdf9b55;max-width:450px;margin:auto;padding:24px 12px;border-radius:24px;animation:rise 1s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
@@ -24,7 +24,6 @@ input{display:block;margin:5px auto 14px;padding:12px;border-radius:10px;border:
 Não és uma simples amizade.
 <strong>És minha família.</strong>
 <p>Há abraços que nos fazem sentir em casa.<br>O teu é um deles.</p>
-<a id="share" target="_blank" rel="noopener">Partilhar o postal no WhatsApp</a>
 <details><summary>Queres deixar o teu contacto? (opcional)</summary>
 <form>Para manteres o contacto com quem te enviou o postal, preenche um ou ambos os campos. Escolhe a conversa dessa pessoa no WhatsApp e revê a mensagem antes de enviar. O site não guarda os teus dados. Ao continuar, os campos preenchidos passam para o WhatsApp.
 <p><label>Email<input type="email" id="mail" maxlength="120"></label>
@@ -32,8 +31,6 @@ Não és uma simples amizade.
 <button>Continuar no WhatsApp</button></form></details></section></main>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),rand=Math.random,wa=s=>'https://wa.me/?text='+encodeURIComponent(s)
-$('#share').href=wa('Tenho uma surpresa de Natal para ti 🎄 Toca na estrela! '+location.origin+location.pathname)
-if(location.protocol==='file:') $('#share').style.display='none'
 $('form').onsubmit=e=>{
  e.preventDefault()
  let m=$('#mail').value,p=$('#phone').value.trim()
